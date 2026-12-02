@@ -56,6 +56,8 @@ configs, or release automation.
 
 ## Tracked Files Overview
 
+- `.versionrc.cjs`: selects sections for generated release notes.
+
 - `.github/workflows/docs.yml`: GitHub Pages build and deploy workflow.
 - `.gitignore`: Ignore rules for `.cache/`, `node_modules/`, and
   `.venv/`.
@@ -127,8 +129,18 @@ configs, or release automation.
 
 ## CI and Release
 
-- Use Conventional Commits for every commit. Prefer a scope when it
-  adds clarity.
+- Release notes show Features, Bug Fixes, Performance Improvements, and
+  Documentation. Docs entries do not drive version bumps. Do not mislabel
+  commits to make them appear in the changelog.
+- Use Conventional Commits for every authored commit, including `docs:`.
+  Choose the type by impact. Use a scope when it clarifies the subject.
+- Write each subject as a standalone changelog and release-note entry.
+  Name the concrete outcome. For docs, say what readers can now do or
+  understand. Prefer `docs: explain how to verify an installation` over
+  `docs: update guide`. Keep motivation and details in the body.
+- Review the subject on its own before committing. Release notes may omit
+  the body and PR description. Use `!` for breaking changes and a
+  `BREAKING CHANGE:` footer for migration details.
 - `.github/workflows/docs.yml` builds the docs with `zensical build
   --clean` and deploys `site/` to GitHub Pages on pushes to `main` and
   `master`.
